@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2440c8">
+<title>Dannyyabat Baskets | Office breakfast and gift baskets in Accra</title>
+<meta name="description" content="Breakfast, lunch and office baskets delivered across Accra, with flowers, balloons or cake on the side. A portfolio demo by dfour: a fictional shop with sample prices.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dannyyabat Baskets">
+<meta property="og:description" content="Office breakfast and gift baskets delivered across Accra. Portfolio demo by dfour.">
+<meta property="og:image" content="https://dannyyabat-baskets.vercel.app/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/hero.webp" as="image">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="home">
+<header id="top"></header>
+<main id="main">
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <h1 id="hero-title">Breakfast for the whole office</h1>
+    <p class="sub">Breakfast, lunch and gift baskets delivered across Accra. Add flowers, balloons or a cake.</p>
+    <div class="ctas">
+      <a class="btn light" href="#build">Build a basket <i class="ph-bold ph-arrow-down" aria-hidden="true"><svg focusable="false"><use href="#ph-bold-arrow-down"/></svg></i></a>
+      <a class="btn ghost" href="#office">Office orders</a>
+    </div>
+  </div>
+  <div class="hero-photo">
+    <img src="img/hero.webp" alt="A tiered stand of croissants, muffins and cinnamon rolls with strawberries, next to a glass of orange juice" width="1067" height="1600" fetchpriority="high">
+  </div>
+</section>
+
+<div class="occ" aria-label="Occasions we deliver for"><div class="track" id="occ"></div></div>
+
+<section class="sec wrap" aria-labelledby="how-title">
+  <h2 class="h2 rv" id="how-title">How an order works</h2>
+  <div class="how">
+    <figure class="rv"><div class="ph"><img src="img/spread.webp" alt="Overhead view of a breakfast table: orange halves, kiwi, walnuts, toast fingers and juice" loading="lazy" width="960" height="1400"></div>
+      <figcaption><b>Pick the basket</b><span>Breakfast, lunch, or one big basket for the office. Packed the morning it goes out.</span></figcaption></figure>
+    <figure class="rv" style="--i:1"><div class="ph"><img src="img/balloons.webp" alt="Five helium balloons, blue, red, orange, purple and green, against a blue sky" loading="lazy" width="800" height="1200"></div>
+      <figcaption><b>Add the extras</b><span>Flowers, helium balloons, a cake, or name tags for each item.</span></figcaption></figure>
+    <figure class="rv" style="--i:2"><div class="ph"><img src="img/delivery.webp" alt="A delivery rider handing two boxes to a smiling woman at her front door" loading="lazy" width="1400" height="884"></div>
+      <figcaption><b>We bring it over</b><span>To the office, the house or the venue, between 7am and 5pm.</span></figcaption></figure>
+  </div>
+</section>
+
+<section class="sec build" id="build" aria-labelledby="build-title">
+  <div class="wrap">
+    <h2 class="h2 rv" id="build-title">Build a basket</h2>
+    <p class="lede rv">Choose a basket and any extras. The total updates as you go. <span class="tag">Sample prices</span></p>
+    <form class="builder" id="builder" novalidate>
+      <div>
+        <fieldset class="step">
+          <legend class="sr">Choose a basket</legend>
+          <h3 aria-hidden="true">Choose a basket</h3>
+          <div class="baskets" id="baskets"></div>
+          <div class="sizes" id="sizes" role="radiogroup" aria-label="Basket size"></div>
+        </fieldset>
+        <fieldset class="step">
+          <legend class="sr">Add extras</legend>
+          <h3 aria-hidden="true">Add extras <span class="muted">optional</span></h3>
+          <div class="extras" id="extras"></div>
+        </fieldset>
+      </div>
+      <aside class="summary" aria-live="polite" aria-label="Your basket so far" id="summary"></aside>
+    </form>
+  </div>
+</section>
+
+<section class="sec office" id="office" aria-labelledby="office-title">
+  <div class="wrap grid">
+    <div class="ph-photo rv"><img src="img/office.webp" alt="Four colleagues around an office table with coffee, toast and pastries" loading="lazy" width="1600" height="1067"></div>
+    <div>
+      <h2 class="h2 rv" id="office-title">Spreads for the whole office</h2>
+      <p class="lede rv">Staff mornings, launches and thank-you days. Tell us the headcount and the date, and we send a quote.</p>
+      <ul class="rv">
+        <li><i class="ph-bold ph-check" aria-hidden="true"><svg focusable="false"><use href="#ph-bold-check"/></svg></i> Pastries, fruit, sandwiches and juice, set out on the table</li>
+        <li><i class="ph-bold ph-check" aria-hidden="true"><svg focusable="false"><use href="#ph-bold-check"/></svg></i> Wrapped baskets that land on one desk and feed the floor</li>
+        <li><i class="ph-bold ph-check" aria-hidden="true"><svg focusable="false"><use href="#ph-bold-check"/></svg></i> Company name tags on every item, if you want them</li>
+      </ul>
+      <button class="btn rv" id="quote" type="button"><i class="ph-bold ph-whatsapp-logo" aria-hidden="true"><svg focusable="false"><use href="#ph-bold-whatsapp-logo"/></svg></i> Ask for a quote</button>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap" id="delivery" aria-labelledby="deliv-title">
+  <div class="deliv">
+    <div>
+      <h2 class="h2 rv" id="deliv-title">Where and when</h2>
+      <div class="facts">
+        <div class="rv"><i class="ph-bold ph-clock" aria-hidden="true"><svg focusable="false"><use href="#ph-bold-clock"/></svg></i><p><b>7am to 5pm, every day</b><span>Breakfast baskets can land before work starts.</span></p></div>
+        <div class="rv" style="--i:1"><i class="ph-bold ph-calendar-check" aria-hidden="true"><svg focusable="false"><use href="#ph-bold-calendar-check"/></svg></i><p><b>Book a day ahead</b><span>Need it today? Send the order and we check what is possible.</span></p></div>
+        <div class="rv" style="--i:2"><i class="ph-bold ph-whatsapp-logo" aria-hidden="true"><svg focusable="false"><use href="#ph-bold-whatsapp-logo"/></svg></i><p><b>Confirmed on WhatsApp</b><span>Your order arrives written out in full, so nothing gets missed.</span></p></div>
+      </div>
+    </div>
+    <div class="rv">
+      <div class="zones-head"><h3>Delivery across Accra</h3><span class="tag">Sample fees</span></div>
+      <ul class="zones" id="zones"></ul>
+    </div>
+  </div>
+</section>
+
+</main>
+<div class="mbar" id="mbar" hidden><span id="mbar-text"></span><a class="btn light" href="order.html">Continue <i class="ph-bold ph-arrow-right" aria-hidden="true"><svg focusable="false"><use href="#ph-bold-arrow-right"/></svg></i></a></div>
+<footer></footer>
+<script src="js/icons.js"></script>
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

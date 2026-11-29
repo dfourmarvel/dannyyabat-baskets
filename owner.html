@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14161c">
+<title>Orders | Dannyyabat Baskets owner's view</title>
+<meta name="description" content="The owner's order board for Dannyyabat Baskets, a fictional shop. Portfolio demo by dfour.">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  :where(i.ph, i[class*="ph-"]) { display: inline-block; font-style: normal; line-height: 1; vertical-align: -.06em; }
+  :where(i.ph, i[class*="ph-"]) > svg { display: block; width: 1em; height: 1em; fill: currentColor; }
+  /* Owner's view: a plain staff tool. Light page, cobalt for the next action, sky tint for "surprise" and today. */
+  @font-face { font-family: Bricolage; src: url(fonts/bricolage.woff2) format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F; }
+  @font-face { font-family: Geist; src: url(fonts/geist.woff2) format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F; }
+  @font-face { font-family: Geist; src: url(fonts/geist-ext.woff2) format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0100-02AF, U+20A0-20C0; }
+  :root { --cobalt: #2440c8; --ink: #14161c; --muted: #535866; --line: #d8dbe3; --bg: #f3f4f7; --card: #fbfbfd; --sky: #e4e9fb; }
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; font: 400 15px/1.45 Geist, system-ui, sans-serif; color: var(--ink); background: var(--bg); }
+  h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; } ul { list-style: none; }
+  a { color: inherit; } button { font: inherit; color: inherit; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--cobalt); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  .wrap { max-width: 1180px; margin-inline: auto; padding-inline: clamp(14px, 3vw, 32px); }
+  .ribbon { background: var(--ink); color: var(--bg); font-size: 13px; padding: 7px 16px; text-align: center; }
+  .ribbon a { font-weight: 700; }
+  .bar { position: sticky; top: 0; z-index: 40; background: var(--card); border-bottom: 1px solid var(--line); }
+  .bar .wrap { height: 62px; display: flex; align-items: center; gap: 14px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; font-family: Bricolage, system-ui, sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -.03em; text-decoration: none; white-space: nowrap; }
+  .brand .mark { width: 30px; height: 30px; border-radius: 8px; background: var(--cobalt); color: #fff; display: grid; place-items: center; font-size: 18px; }
+  .brand small { font-family: Geist, system-ui, sans-serif; font-weight: 500; font-size: 15px; color: var(--muted); letter-spacing: 0; }
+  .bar .sp { margin-left: auto; display: flex; gap: 8px; }
+  .tbtn { min-height: 40px; padding: 0 14px; border-radius: 99px; border: 1px solid var(--line); background: var(--card); font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; white-space: nowrap; color: var(--ink); transition: transform .16s cubic-bezier(.16,1,.3,1); }
+  .tbtn:active { transform: scale(.97); }
+  .tbtn.go { background: var(--cobalt); color: #fff; border-color: var(--cobalt); }
+  .demo-note { background: var(--sky); font-size: 14px; padding: 9px 0; }
+  .layout { display: grid; grid-template-columns: 1fr 300px; gap: 28px; padding-block: 24px 48px; align-items: start; }
+  .head h1 { font-family: Bricolage, system-ui, sans-serif; font-size: 2.1rem; font-weight: 800; letter-spacing: -.04em; line-height: 1; } .head p { color: var(--muted); margin-top: 6px; }
+  .tabs { display: flex; gap: 4px; margin: 16px 0 6px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--line); }
+  .tabs button { flex: none; border: 0; background: none; padding: 10px 12px; font-weight: 600; color: var(--muted); border-bottom: 3px solid transparent; margin-bottom: -1px; }
+  .tabs button[aria-selected="true"] { color: var(--ink); border-color: var(--cobalt); }
+  .tabs .n { display: inline-block; min-width: 22px; padding: 0 6px; margin-left: 4px; border-radius: 99px; background: #e4e6ec; font-size: 12.5px; text-align: center; }
+  .day { margin-top: 20px; }
+  .day h2 { font-size: .95rem; font-weight: 700; color: var(--muted); padding-bottom: 8px; }
+  .day h2.today { color: var(--ink); }
+  .row { display: grid; grid-template-columns: 76px 1fr auto; gap: 16px; padding: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; }
+  .row.flash { border-color: var(--cobalt); box-shadow: 0 0 0 3px rgb(36 64 200 / .25); animation: flash 1.4s ease 2; }
+  @keyframes flash { 50% { box-shadow: 0 0 0 6px rgb(36 64 200 / .12); } }
+  .when b { display: block; font-size: 17px; } .when span { font-size: 13px; color: var(--muted); }
+  .what h3 { font-size: 1rem; font-weight: 700; } .what .id { color: var(--muted); font-weight: 500; font-size: 13px; margin-left: 6px; }
+  .what p { color: var(--muted); font-size: 14px; margin-top: 3px; }
+  .what .card { color: var(--ink); font-style: italic; }
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .pill { font-size: 12.5px; font-weight: 600; padding: 3px 10px; border-radius: 99px; background: #eceef3; display: inline-flex; gap: 5px; align-items: center; }
+  .pill.secret { background: var(--sky); }
+  .who { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 14px; }
+  .who span { display: inline-flex; align-items: center; gap: 5px; }
+  .act { display: grid; justify-items: end; align-content: start; gap: 8px; text-align: right; }
+  .act .sum { font-weight: 800; font-size: 16px; white-space: nowrap; }
+  .badge { font-size: 12.5px; font-weight: 700; padding: 3px 10px; border-radius: 99px; background: #e4e6ec; }
+  .badge.new { background: var(--ink); color: #fff; } .badge.out { background: var(--sky); color: #142680; }
+  .badge.done { background: none; border: 1px solid var(--line); color: var(--muted); }
+  .side { position: sticky; top: 84px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+  .side h2 { font-size: 1rem; font-weight: 800; margin-bottom: 10px; }
+  .side li { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; padding: 4px 0; }
+  .side li b { white-space: nowrap; }
+  .side .grp + .grp { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .side .none { color: var(--muted); font-size: 14px; }
+  .empty-state { padding: 36px 20px; text-align: center; color: var(--muted); border: 1px dashed #9aa0ad; border-radius: 10px; margin-top: 22px; }
+  .foot { border-top: 1px solid var(--line); padding: 18px 0 calc(24px + env(safe-area-inset-bottom)); font-size: 14px; color: var(--muted); }
+  .foot .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .foot a { color: var(--ink); font-weight: 650; }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; } .side { position: static; order: -1; }
+    .row { grid-template-columns: 1fr; gap: 10px; } .when { display: flex; gap: 10px; align-items: baseline; }
+    .act { justify-items: start; text-align: left; grid-template-columns: auto auto; align-items: center; justify-content: space-between; }
+    .act .go-wrap { grid-column: 1 / -1; } .brand small { display: none; }
+  }
+  @media (max-width: 480px) { .brand { font-size: 18px; } .bar .tbtn { padding: 0 11px; } .bar .tbtn .lbl { display: none; } }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink: #eceef3; --muted: #a3a9b8; --line: #2a2f3b; --bg: #0f1117; --card: #171a22; --sky: #1d2440; }
+    .tabs .n, .badge, .pill { background: #262b38; } .badge.new { background: #eceef3; color: #14161c; } .badge.out { color: #c7d0f5; }
+    :focus-visible { outline-color: #8da0ff; }
+  }
+  @media (prefers-reduced-motion: reduce) { .tbtn:active { transform: none !important; } }
+</style>
+</head>
+<body>
+<div class="ribbon">Portfolio demo by <a href="https://danieldeladzikunu.vercel.app/#contact" target="_blank" rel="noopener">dfour</a> · fictional shop, sample prices</div>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="index.html"><span class="mark" aria-hidden="true">D</span>Dannyyabat <small>orders</small></a>
+  <div class="sp"><a class="tbtn" href="index.html" aria-label="Back to the website"><i class="ph ph-arrow-left" aria-hidden="true"><svg focusable="false"><use href="#ph-regular-arrow-left"/></svg></i><span class="lbl"> Website</span></a><button class="tbtn" id="reset" type="button">Reset demo</button></div>
+</div></header>
+<div class="demo-note"><div class="wrap">This is what the shop owner would see. The first orders are samples; any basket you book on this device shows up here too.</div></div>
+<main id="main" class="wrap layout">
+  <div>
+    <div class="head"><h1>Baskets to deliver</h1><p id="head-sub"></p></div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div id="list"></div>
+  </div>
+  <aside class="side" aria-label="Today's prep" id="prep"></aside>
+</main>
+<footer class="foot"><div class="wrap"><span>Dannyyabat Baskets is a fictional shop. Customer names and numbers are made up.</span><a href="https://danieldeladzikunu.vercel.app/#contact" target="_blank" rel="noopener">Site by dfour</a></div></footer>
+<script src="js/icons.js"></script>
+<script src="js/data.js"></script>
+<script src="js/owner.js"></script>
+</body>
+</html>

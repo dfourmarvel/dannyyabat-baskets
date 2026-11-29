@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dannyyabat-baskets.vercel.app/sitemap.xml
